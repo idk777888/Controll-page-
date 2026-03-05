@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shanvi Control Panel</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial,Helvetica,sans-serif;
+color:white;
+overflow:hidden;
+background:linear-gradient(-45deg,#ff758c,#ff7eb3,#7afcff,#7a9cff);
+background-size:400% 400%;
+animation:bgmove 14s ease infinite;
+}
+
+@keyframes bgmove{
+0%{background-position:0% 50%}
+50%{background-position:100% 50%}
+100%{background-position:0% 50%}
+}
+
+#intro{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+font-size:22px;
+text-align:center;
+}
+
+#panel{
+display:none;
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+text-align:center;
+background:rgba(0,0,0,0.45);
+padding:35px;
+border-radius:18px;
+backdrop-filter:blur(12px);
+box-shadow:0 0 25px rgba(255,255,255,0.3);
+}
+
+#title{
+cursor:pointer;
+}
+
+#hint{
+font-size:12px;
+opacity:0.7;
+}
+
+button{
+padding:12px 22px;
+margin:10px;
+font-size:16px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+background:white;
+color:#333;
+transition:0.25s;
+}
+
+button:hover{
+transform:scale(1.08);
+box-shadow:0 0 12px rgba(255,255,255,0.8);
+}
+
+.sorry{
+position:absolute;
+color:#ffd6e0;
+font-size:20px;
+animation:fall 5s linear infinite;
+}
+
+@keyframes fall{
+0%{transform:translateY(-60px)}
+100%{transform:translateY(110vh)}
+}
+
+.flower{
+position:absolute;
+font-size:22px;
+animation:floatUp 6s linear infinite;
+}
+
+@keyframes floatUp{
+0%{transform:translateY(100vh)}
+100%{transform:translateY(-60px)}
+}
+
+.confetti{
+position:absolute;
+width:6px;
+height:6px;
+animation:confettiFall 3s linear forwards;
+}
+
+@keyframes confettiFall{
+0%{transform:translateY(-20px)}
+100%{transform:translateY(110vh);opacity:0}
+}
+
+.particle{
+position:absolute;
+font-size:18px;
+opacity:.7;
+animation:drift 12s linear infinite;
+}
+
+@keyframes drift{
+0%{transform:translateY(110vh)}
+100%{transform:translateY(-10vh)}
+}
+
+#skyName{
+position:absolute;
+top:40%;
+width:100%;
+text-align:center;
+font-size:70px;
+letter-spacing:10px;
+opacity:0;
+animation:fadeSky 3s ease forwards;
+}
+
+@keyframes fadeSky{
+0%{opacity:0;transform:scale(.8)}
+100%{opacity:1;transform:scale(1)}
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="intro"></div>
+
+<div id="panel">
+
+<h1 id="title">Shanvi Control Panel</h1>
+<div id="hint">(tap the title 👀)</div>
+
+<p>System Status: Active</p>
+<p>User: Nihit</p>
+<p>Mood Dependency: Shanvi</p>
+
+<button onclick="sorryRain()">Make him say sorry</button>
+<button onclick="attention()">Increase Attention</button>
+<button onclick="cuteMode()">Activate Cute Mode</button>
+<br>
+<button onclick="fixSystem()">Fix His Mistake</button>
+
+</div>
+
+<script>
+
+let introText=[
+"Connecting to Shanvi Control Panel...",
+"Detecting user...",
+"User detected: Shanvi",
+"Mood analysis: Possibly mad",
+"Recommended action: Maximum attention",
+"Access Granted."
+];
+
+let line=0;
+let char=0;
+
+function typeIntro(){
+
+let box=document.getElementById("intro");
+
+if(line<introText.length){
+
+if(char<introText[line].length){
+
+box.innerHTML+=introText[line][char];
+char++;
+
+setTimeout(typeIntro,35);
+
+}else{
+
+box.innerHTML+="<br>";
+line++;
+char=0;
+
+setTimeout(typeIntro,500);
+
+}
+
+}else{
+
+setTimeout(()=>{
+box.style.display="none";
+document.getElementById("panel").style.display="block";
+},600)
+
+}
+
+}
+
+typeIntro();
+
+function backgroundParticles(){
+
+for(let i=0;i<35;i++){
+
+let p=document.createElement("div");
+p.className="particle";
+
+p.innerText=Math.random()>.5?"✨":"🌸";
+
+p.style.left=Math.random()*100+"vw";
+p.style.animationDuration=(8+Math.random()*8)+"s";
+
+document.body.appendChild(p);
+
+}
+
+}
+
+backgroundParticles();
+
+function sorryRain(){
+
+for(let i=0;i<70;i++){
+
+let s=document.createElement("div");
+s.className="sorry";
+
+s.innerText=i%4==0?"( ˃̣̣̥⌓˂̣̣̥ )":"sorry";
+
+s.style.left=Math.random()*100+"vw";
+s.style.animationDuration=(3+Math.random()*3)+"s";
+
+document.body.appendChild(s);
+
+}
+
+}
+
+function attention(){
+
+let panel=document.getElementById("panel");
+
+panel.innerHTML="<h2>Attention level increasing...</h2><h1 id='percent'>0%</h1>";
+
+let p=0;
+
+let interval=setInterval(()=>{
+
+p+=8;
+
+document.getElementById("percent").innerText=p+"%";
+
+if(p>=100){
+
+clearInterval(interval);
+
+panel.innerHTML="<h2>WARNING</h2><p>Maximum attention reached.</p><p>All attention redirected to Shanvi.</p><br><button onclick='reloadPage()'>Return</button>";
+
+}
+
+},120)
+
+}
+
+function cuteMode(){
+
+for(let i=0;i<50;i++){
+
+let f=document.createElement("div");
+f.className="flower";
+f.innerText="🌸";
+
+f.style.left=Math.random()*100+"vw";
+f.style.animationDuration=(4+Math.random()*3)+"s";
+
+document.body.appendChild(f);
+
+}
+
+}
+
+function fixSystem(){
+
+let panel=document.getElementById("panel");
+
+panel.innerHTML="<h2>System updating...</h2>";
+
+setTimeout(()=>{
+
+panel.innerHTML="<h2>System update complete.</h2><p>Shanvi is now the most important person in the system.</p><br><button onclick='unlockSmile()'>Unlock Smile</button>";
+
+},2500)
+
+}
+
+function unlockSmile(){
+
+let panel=document.getElementById("panel");
+
+panel.innerHTML="<p>The sky has something to say...</p>";
+
+let overlay=document.createElement("div");
+overlay.style.position="fixed";
+overlay.style.top="0";
+overlay.style.left="0";
+overlay.style.width="100%";
+overlay.style.height="100%";
+overlay.style.background="rgba(0,0,0,0.45)";
+overlay.style.zIndex="2";
+overlay.style.pointerEvents="none";
+overlay.style.animation="fadeSky 2s ease";
+document.body.appendChild(overlay);
+
+let name=document.createElement("div");
+name.id="skyName";
+name.innerText="SHANVI";
+name.style.zIndex="5";
+name.style.textShadow="0 0 20px white, 0 0 40px #ff7eb3, 0 0 70px #ff3cac";
+document.body.appendChild(name);
+
+for(let i=0;i<120;i++){
+
+let c=document.createElement("div");
+c.className="confetti";
+
+c.style.left=Math.random()*100+"vw";
+c.style.background="hsl("+Math.random()*360+"deg,100%,70%)";
+
+document.body.appendChild(c);
+
+}
+
+for(let i=0;i<30;i++){
+
+setTimeout(()=>{
+
+let burst=document.createElement("div");
+burst.style.position="absolute";
+burst.style.left=(40+Math.random()*20)+"vw";
+burst.style.top=(35+Math.random()*15)+"vh";
+burst.style.fontSize="26px";
+burst.innerText="✨";
+burst.style.animation="fadeSky 1.2s ease forwards";
+
+document.body.appendChild(burst);
+
+},i*120)
+
+}
+
+}
+
+function reloadPage(){
+location.reload();
+}
+
+let taps=0;
+
+document.addEventListener("click",function(e){
+
+if(e.target.id==="title"){
+
+taps++;
+
+if(taps>=3){
+
+let panel=document.getElementById("panel");
+
+panel.innerHTML="<h2>✨ SECRET MODE ACTIVATED ✨</h2><p>Note from Nihit:<br><br>You get the control panel,<br>but I still get to say this…<br><br>You matter.<br>Even when you're mad.</p>";
+
+for(let i=0;i<60;i++){
+
+let f=document.createElement("div");
+f.className="flower";
+f.innerText=Math.random()>.5?"🌸":"✨";
+f.style.left=Math.random()*100+"vw";
+
+document.body.appendChild(f);
+
+}
+
+}
+
+}
+
+});
+
+</script>
+
+</body>
+</html>
